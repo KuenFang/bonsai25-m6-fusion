@@ -68,7 +68,10 @@ cd bonsai25-m6-fusion
 ```
 
 ### 2. 環境需求
-- Python `3.10+`（僅依賴標準函式庫，無需額外 pip 套件即可啟動 `gateway/m6_fusion_gateway.py`）
+- Python `3.10+`，並安裝閘道器相依套件：
+  ```bash
+  pip install -r requirements.txt
+  ```
 - 任一相容 OpenAI `/v1/chat/completions` 的本地推理後端（預設連向 `http://127.0.0.1:8080`，例如 `ninfer-serve` / `llama-server` 跑 `Bonsai 2.5 27B`）
 - （選配）Windows 環境下 `powershell.exe` 5.1 用於啟用 PowerShell AST 接地檢查
 
@@ -115,6 +118,41 @@ python gateway/test_m6_gateway_e2e.py
 - **挑戰與抓蟲**：發現早停門檻盲點、邊界條件 Bug、或更省算力的驗證策略，請直接提 Issue 或 PR！
 
 詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+---
+
+## 採用與參考來源（References & Credits）
+
+本專案的 **M6 Fusion** 測試時擴展架構、閘道器工程設計與評測基準，吸收並致敬以下公開論文、開源專案與權威題庫：
+
+### 1. 測試時擴展架構與論文靈感（M6 Fusion 六合一來源）
+| 來源專案 / 論文 | 核心採用思想 | 連結 |
+|---|---|---|
+| **CoVe (Chain-of-Verification)** *(Dhuliawala et al., Meta AI / ETH Zurich)* | 強制剝離一輪思考鏈（CoT）＋空上下文獨立驗證計畫與盲核執行（Factored Verification），大幅降低幻覺與確認偏誤 | [arXiv:2309.11495](https://arxiv.org/abs/2309.11495) |
+| **Archon** *(Saad-Falcon et al., Stanford / UW)* | 多採樣並行與融合（Multi-Sampling + Ensembling/Fusion）思想，用於吃滿單卡 4 路 KV 併發跑雙路異溫並行 | [arXiv:2409.15254](https://arxiv.org/abs/2409.15254) · [ScalingIntelligence/Archon](https://github.com/ScalingIntelligence/Archon) |
+| **DeepConf (Deep Think with Confidence)** *(Fu et al., Meta AI / UCSD)* | 推論期信心過濾與高共識早停機制，避免對已收斂題浪費額外思考算力 | [arXiv:2508.15260](https://arxiv.org/abs/2508.15260) · [facebookresearch/deepconf](https://github.com/facebookresearch/deepconf) |
+| **ThinkBooster** *(Unified Test-Time Scaling Framework)* | 統一測試時擴展策略調度與準確率—延遲帕累托權衡，壓低平均牆鐘時間至 `1.28x–1.35x` | [arXiv:2606.06915](https://arxiv.org/abs/2606.06915) · [IINemo/thinkbooster](https://github.com/IINemo/thinkbooster) |
+| **S\* / SkyThought** *(Li et al., UC Berkeley / NovaSky-AI)* | 並行＋序列迭代修正與執行回饋接地（Execution-Grounded Selection），應用於 LiveCodeBench 公開範例反例修復與 PowerShell 5.1 AST 語法樹檢查 | [arXiv:2502.14382](https://arxiv.org/abs/2502.14382) · [NovaSky-AI/SkyThought](https://github.com/NovaSky-AI/SkyThought) |
+| **OptiLLM** *(codelion)* | OpenAI API 相容最佳化代理閘道架構（以 model ID 切換推論策略，無縫相容既有客戶端與 Agent 管線） | [codelion/optillm](https://github.com/codelion/optillm) |
+
+### 2. 底座模型、推理生態與相依套件
+- **Ternary Bonsai 2.5 27B**（PrismML）：[prism-ml/Ternary-Bonsai-2.5-27B-GGUF](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) · [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) · [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp)
+- **Python 閘道器與非同步 I/O**：[FastAPI](https://github.com/fastapi/fastapi)、[Uvicorn](https://github.com/encode/uvicorn)、[aiohttp](https://github.com/aio-libs/aiohttp)
+- **PowerShell 5.1 AST 語法樹解析**：Windows 內建 `.NET` `System.Management.Automation.Language.Parser::ParseInput`（[Microsoft Learn PowerShell 文件](https://learn.microsoft.com/powershell/scripting/overview)）
+
+### 3. 公開評測基準與對照錨點
+- **Artificial Analysis Leaderboard (`v5.0.2`) & AA-Omniscience**：[artificialanalysis.ai/leaderboards/models](https://artificialanalysis.ai/leaderboards/models)
+- **AIME 2024 / 2025 / 2026**：MAA（American Invitational Mathematics Examination）公開數學競賽試題
+- **LiveCodeBench (`v6`)**：[livecodebench.github.io](https://livecodebench.github.io/) · [LiveCodeBench/livecodebench.github.io](https://github.com/LiveCodeBench/livecodebench.github.io)
+- **GPQA Diamond**：Rein et al. — [arXiv:2311.12022](https://arxiv.org/abs/2311.12022) · [idavidrein/gpqa](https://github.com/idavidrein/gpqa)
+- **HumanEval+ & MBPP+**：EvalPlus — [evalplus/evalplus](https://github.com/evalplus/evalplus)
+- **MMLU-Pro**：TIGER-AI-Lab — [TIGER-AI-Lab/MMLU-Pro](https://github.com/TIGER-AI-Lab/MMLU-Pro)
+- **SuperGPQA**：M-A-P — [arXiv:2502.14739](https://arxiv.org/abs/2502.14739) · [SuperGPQA/SuperGPQA](https://github.com/SuperGPQA/SuperGPQA)
+- **IFEval**：Google Research — [arXiv:2311.07911](https://arxiv.org/abs/2311.07911) · [google-research/instruction_following_eval](https://github.com/google-research/google-research/tree/master/instruction_following_eval)
+- **SimpleQA**：OpenAI — [arXiv:2411.04368](https://arxiv.org/abs/2411.04368) · [openai/simple-evals](https://github.com/openai/simple-evals)
+
+### 4. 雲端對照模型
+- **DeepSeek-V4.1-Flash Max**（DeepSeek）與 **GLM-5.3-Flash Max**（Zhipu AI / Z.ai）僅作為公開數據與同題對照基準引用；本專案不包含任何第三方模型權重或 API 金鑰。
 
 ---
 
