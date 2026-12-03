@@ -1,0 +1,38 @@
+# Drop-in DSH cordis.patch.yml snippet for Local Bonsai 2.5 (M6 Fusion + Dynamic LoRA Gateway on 127.0.0.1:8079)
+# Place under llm-pi-ai.config.providers:
+bonsai:
+  displayName: Local Bonsai 2.5 (M6 Fusion)
+  apiKeyEnv: LOCAL_NINFER_API_KEY
+  api: openai-completions
+  baseURL: http://127.0.0.1:8079/v1
+  models:
+    - id: bonsai2.5-27b
+      name: Bonsai 2.5 27B M6 + LoRA (預設)
+      contextWindow: 196608
+      maxTokens: 40960
+      input: [text, image]
+      reasoningEfforts: { off: none, low: low, medium: medium, high: high, max: max }
+    - id: bonsai2.5-27b-nolora
+      name: Bonsai 2.5 27B M6 (無 LoRA / 嚴謹子代理)
+      contextWindow: 196608
+      maxTokens: 40960
+      input: [text, image]
+      reasoningEfforts: { off: none, low: low, medium: medium, high: high, max: max }
+    - id: bonsai2.5-27b-direct
+      name: Bonsai 2.5 27B 直連 + LoRA
+      contextWindow: 196608
+      maxTokens: 32768
+      input: [text, image]
+      reasoningEfforts: { off: none, low: low, medium: medium, high: high, max: max }
+    - id: bonsai2.5-27b-direct-nolora
+      name: Bonsai 2.5 27B 直連 (無 LoRA)
+      contextWindow: 196608
+      maxTokens: 32768
+      input: [text, image]
+      reasoningEfforts: { off: none, low: low, medium: medium, high: high, max: max }
+
+# Under subagent-model-selection-settings.config.allowedModels:
+#   - { provider: bonsai, model: bonsai2.5-27b }
+#   - { provider: bonsai, model: bonsai2.5-27b-nolora }
+#   - { provider: bonsai, model: bonsai2.5-27b-direct }
+#   - { provider: bonsai, model: bonsai2.5-27b-direct-nolora }

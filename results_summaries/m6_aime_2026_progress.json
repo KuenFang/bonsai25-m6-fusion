@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-12-03T13:41:44",
+  "bench": "aime_2026",
+  "done": 30,
+  "total": 30,
+  "glm_published_pct": 85.0,
+  "r1_acc": 90.0,
+  "m6_acc": 93.33,
+  "wall_time_ratio": 1.28,
+  "routes": {
+    "early_exit_consensus": 26,
+    "disagreement_cove_max": 4
+  },
+  "gpu": {
+    "util_pct": 10.0,
+    "power_w": 213.36,
+    "temp_c": 53.07,
+    "sm_mhz": 3172.0,
+    "mem_mhz": 16301.0,
+    "vram_mib": 15413.0
+  }
+}

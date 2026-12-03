@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-12-03T12:11:38",
+  "track": "glm53",
+  "benchmark": "aime_2425",
+  "done": 36,
+  "total": 60,
+  "eta_min": 167.1,
+  "rate_limit_hits": 0,
+  "r1": {
+    "n": 36,
+    "counts": {
+      "correct": 30,
+      "wrong": 5,
+      "timeout": 0,
+      "error": 1
+    },
+    "accuracy_pct": 83.33,
+    "score_with_timeout_penalty": 83.33
+  },
+  "m52": {
+    "n": 36,
+    "counts": {
+      "correct": 34,
+      "wrong": 2,
+      "timeout": 0,
+      "error": 0
+    },
+    "accuracy_pct": 94.44,
+    "score_with_timeout_penalty": 94.44
+  },
+  "gpu": {}
+}

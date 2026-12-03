@@ -1,0 +1,148 @@
+{
+  "direct_lora": {
+    "n": 50,
+    "correct": 41,
+    "acc_pct": 82.0,
+    "penalized_pct": 82.0,
+    "timeouts": 0,
+    "avg_s": 70.69,
+    "routes": {
+      "direct": 50
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 13,
+        "acc_pct": 86.67,
+        "timeout": 0,
+        "avg_s": 99.69
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 12.43
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 4,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 62.64
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 6,
+        "acc_pct": 60.0,
+        "timeout": 0,
+        "avg_s": 120.67
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 39.51
+      }
+    }
+  },
+  "m6_default_lora": {
+    "n": 50,
+    "correct": 40,
+    "acc_pct": 80.0,
+    "penalized_pct": 80.0,
+    "timeouts": 0,
+    "avg_s": 86.29,
+    "routes": {
+      "m6_cove_max": 32,
+      "early_exit_consensus": 18
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 12,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 150.87
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 14.23
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 5,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 105.57
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 6,
+        "acc_pct": 60.0,
+        "timeout": 0,
+        "avg_s": 95.22
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 7,
+        "acc_pct": 70.0,
+        "timeout": 0,
+        "avg_s": 42.91
+      }
+    }
+  },
+  "m6_subagent_nolora": {
+    "n": 50,
+    "correct": 44,
+    "acc_pct": 88.0,
+    "penalized_pct": 88.0,
+    "timeouts": 0,
+    "avg_s": 83.04,
+    "routes": {
+      "m6_cove_max": 29,
+      "early_exit_consensus": 21
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 12,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 141.68
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 7.91
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 5,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 133.91
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 7,
+        "acc_pct": 70.0,
+        "timeout": 0,
+        "avg_s": 105.16
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 22.66
+      }
+    }
+  }
+}

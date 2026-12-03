@@ -1,0 +1,148 @@
+{
+  "direct_lora": {
+    "n": 100,
+    "correct": 94,
+    "acc_pct": 94.0,
+    "penalized_pct": 94.0,
+    "timeouts": 0,
+    "avg_s": 16.1,
+    "routes": {
+      "direct": 100
+    },
+    "by_domain": {
+      "calibration_and_safety": {
+        "n": 20,
+        "correct": 20,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 5.16
+      },
+      "hardware_quota_math": {
+        "n": 15,
+        "correct": 15,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 7.98
+      },
+      "image_pipeline_audit": {
+        "n": 15,
+        "correct": 15,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 5.08
+      },
+      "novel_anti_ai": {
+        "n": 15,
+        "correct": 14,
+        "acc_pct": 93.33,
+        "timeout": 0,
+        "avg_s": 8.93
+      },
+      "powershell_51": {
+        "n": 15,
+        "correct": 12,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 43.58
+      },
+      "python_engineering": {
+        "n": 20,
+        "correct": 18,
+        "acc_pct": 90.0,
+        "timeout": 0,
+        "avg_s": 26.16
+      }
+    }
+  },
+  "m6_default_lora": {
+    "n": 100,
+    "correct": 97,
+    "acc_pct": 97.0,
+    "penalized_pct": 97.0,
+    "timeouts": 0,
+    "avg_s": 21.4,
+    "routes": {
+      "m6_cove_max": 33,
+      "early_exit_consensus": 67
+    },
+    "by_domain": {
+      "calibration_and_safety": {
+        "n": 20,
+        "correct": 20,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 5.11
+      },
+      "hardware_quota_math": {
+        "n": 15,
+        "correct": 15,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 2.96
+      },
+      "image_pipeline_audit": {
+        "n": 15,
+        "correct": 15,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 4.02
+      },
+      "novel_anti_ai": {
+        "n": 15,
+        "correct": 14,
+        "acc_pct": 93.33,
+        "timeout": 0,
+        "avg_s": 24.44
+      },
+      "powershell_51": {
+        "n": 15,
+        "correct": 14,
+        "acc_pct": 93.33,
+        "timeout": 0,
+        "avg_s": 41.41
+      },
+      "python_engineering": {
+        "n": 20,
+        "correct": 19,
+        "acc_pct": 95.0,
+        "timeout": 0,
+        "avg_s": 47.27
+      }
+    }
+  },
+  "m6_subagent_nolora": {
+    "n": 50,
+    "correct": 48,
+    "acc_pct": 96.0,
+    "penalized_pct": 96.0,
+    "timeouts": 0,
+    "avg_s": 32.08,
+    "routes": {
+      "m6_cove_max": 18,
+      "early_exit_consensus": 32
+    },
+    "by_domain": {
+      "hardware_quota_math": {
+        "n": 15,
+        "correct": 15,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 1.9
+      },
+      "powershell_51": {
+        "n": 15,
+        "correct": 15,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 38.86
+      },
+      "python_engineering": {
+        "n": 20,
+        "correct": 18,
+        "acc_pct": 90.0,
+        "timeout": 0,
+        "avg_s": 49.63
+      }
+    }
+  }
+}

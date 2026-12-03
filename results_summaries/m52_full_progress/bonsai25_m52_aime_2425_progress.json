@@ -1,0 +1,39 @@
+{
+  "updated_at": "2026-12-03T07:34:43",
+  "track": "bonsai25",
+  "benchmark": "aime_2425",
+  "done": 60,
+  "total": 60,
+  "eta_min": 0.0,
+  "rate_limit_hits": 0,
+  "r1": {
+    "n": 60,
+    "counts": {
+      "correct": 54,
+      "wrong": 6,
+      "timeout": 0,
+      "error": 0
+    },
+    "accuracy_pct": 90.0,
+    "score_with_timeout_penalty": 90.0
+  },
+  "m52": {
+    "n": 60,
+    "counts": {
+      "correct": 54,
+      "wrong": 6,
+      "timeout": 0,
+      "error": 0
+    },
+    "accuracy_pct": 90.0,
+    "score_with_timeout_penalty": 90.0
+  },
+  "gpu": {
+    "util_pct": 24.0,
+    "power_w": 249.86,
+    "temp_c": 54.16,
+    "sm_mhz": 3157.0,
+    "mem_mhz": 16101.0,
+    "vram_mib": 15260.0
+  }
+}

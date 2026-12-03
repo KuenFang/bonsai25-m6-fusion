@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-12-03T14:15:15",
+  "bench": "lcb_v6_30",
+  "done": 30,
+  "total": 30,
+  "glm_published_pct": 80.5,
+  "r1_acc": 86.67,
+  "m6_acc": 90.0,
+  "wall_time_ratio": 1.35,
+  "routes": {
+    "early_exit_pub_pass_A": 27,
+    "exec_grounded_max_repair": 3
+  },
+  "gpu": {
+    "util_pct": 0.0,
+    "power_w": 56.09,
+    "temp_c": 49.13,
+    "sm_mhz": 3187.0,
+    "mem_mhz": 16301.0,
+    "vram_mib": 15041.0
+  }
+}

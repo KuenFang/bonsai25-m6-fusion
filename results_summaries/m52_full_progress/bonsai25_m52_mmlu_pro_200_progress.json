@@ -1,0 +1,39 @@
+{
+  "updated_at": "2026-12-03T11:01:59",
+  "track": "bonsai25",
+  "benchmark": "mmlu_pro_200",
+  "done": 200,
+  "total": 200,
+  "eta_min": 0.0,
+  "rate_limit_hits": 0,
+  "r1": {
+    "n": 200,
+    "counts": {
+      "correct": 165,
+      "wrong": 35,
+      "timeout": 0,
+      "error": 0
+    },
+    "accuracy_pct": 82.5,
+    "score_with_timeout_penalty": 82.5
+  },
+  "m52": {
+    "n": 200,
+    "counts": {
+      "correct": 154,
+      "wrong": 46,
+      "timeout": 0,
+      "error": 0
+    },
+    "accuracy_pct": 77.0,
+    "score_with_timeout_penalty": 77.0
+  },
+  "gpu": {
+    "util_pct": 98.0,
+    "power_w": 252.31,
+    "temp_c": 59.98,
+    "sm_mhz": 3165.0,
+    "mem_mhz": 16101.0,
+    "vram_mib": 15349.0
+  }
+}

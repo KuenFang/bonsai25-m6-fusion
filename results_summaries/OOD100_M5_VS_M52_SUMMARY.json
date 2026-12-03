@@ -1,0 +1,110 @@
+{
+  "m5": {
+    "IFEval": {
+      "n": 25,
+      "r1_acc": 84.0,
+      "final_acc": 76.0,
+      "diff": -8.0
+    },
+    "MBPPPlus": {
+      "n": 25,
+      "r1_acc": 84.0,
+      "final_acc": 84.0,
+      "diff": 0.0
+    },
+    "SimpleQA": {
+      "r1": {
+        "n": 25,
+        "counts": {
+          "correct": 1,
+          "abstained": 21,
+          "wrong": 3,
+          "timeout": 0,
+          "error": 0
+        },
+        "accuracy_pct": 4.0,
+        "hallucination_pct": 12.0,
+        "abstention_pct": 84.0,
+        "timeout_pct": 0.0,
+        "main_score_with_timeout_penalty": -8.0,
+        "official_omniscience_index": -8.0
+      },
+      "final": {
+        "n": 25,
+        "counts": {
+          "correct": 0,
+          "abstained": 22,
+          "wrong": 3,
+          "timeout": 0,
+          "error": 0
+        },
+        "accuracy_pct": 0.0,
+        "hallucination_pct": 12.0,
+        "abstention_pct": 88.0,
+        "timeout_pct": 0.0,
+        "main_score_with_timeout_penalty": -12.0,
+        "official_omniscience_index": -12.0
+      }
+    },
+    "SuperGPQA": {
+      "n": 25,
+      "r1_acc": 72.0,
+      "final_acc": 44.0,
+      "diff": -28.0
+    }
+  },
+  "m52": {
+    "IFEval": {
+      "n": 25,
+      "r1_acc": 80.0,
+      "final_acc": 80.0,
+      "diff": 0.0
+    },
+    "MBPPPlus": {
+      "n": 25,
+      "r1_acc": 88.0,
+      "final_acc": 88.0,
+      "diff": 0.0
+    },
+    "SimpleQA": {
+      "r1": {
+        "n": 25,
+        "counts": {
+          "correct": 0,
+          "abstained": 8,
+          "wrong": 17,
+          "timeout": 0,
+          "error": 0
+        },
+        "accuracy_pct": 0.0,
+        "hallucination_pct": 68.0,
+        "abstention_pct": 32.0,
+        "timeout_pct": 0.0,
+        "main_score_with_timeout_penalty": -68.0,
+        "official_omniscience_index": -68.0
+      },
+      "final": {
+        "n": 25,
+        "counts": {
+          "correct": 1,
+          "abstained": 20,
+          "wrong": 4,
+          "timeout": 0,
+          "error": 0
+        },
+        "accuracy_pct": 4.0,
+        "hallucination_pct": 16.0,
+        "abstention_pct": 80.0,
+        "timeout_pct": 0.0,
+        "main_score_with_timeout_penalty": -12.0,
+        "official_omniscience_index": -12.0
+      }
+    },
+    "SuperGPQA": {
+      "n": 25,
+      "r1_acc": 56.0,
+      "final_acc": 56.0,
+      "diff": 0.0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.log
+*.gguf
+*.safetensors
+.venv/
+venv/
+.env
+.env.*
+.credentials.yaml
+auth.json
+.DS_Store
+Thumbs.db

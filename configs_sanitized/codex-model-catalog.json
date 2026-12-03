@@ -1,0 +1,60 @@
+{
+  "models": [
+    {
+      "slug": "bonsai2.5-27b",
+      "display_name": "Ternary Bonsai 2.5 27B (PQ2_0 + Vision + MTP)",
+      "description": "Local Ternary Bonsai 2.5 27B PQ2_0 with the Qwen3.8 vision tower, MTP speculative decoding, standby uncensored LoRA toggle (scale=0 default) and a host-RAM prefix cache.",
+      "default_reasoning_level": "high",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast responses with lighter reasoning"
+        },
+        {
+          "effort": "medium",
+          "description": "Balances speed and reasoning depth for everyday tasks"
+        },
+        {
+          "effort": "high",
+          "description": "Greater reasoning depth for complex problems"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra high reasoning depth for complex problems"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum reasoning depth (32K thinking budget) for hardest problems"
+        }
+      ],
+      "shell_type": "shell_command",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 0,
+      "additional_speed_tiers": [],
+      "service_tiers": [],
+      "base_instructions": "You are Codex, an autonomous coding and desktop automation agent powered by Ternary Bonsai 2.5 27B. Help the user understand, modify, test, and review code, and control Windows applications accurately. When operating desktop windows, ALWAYS prioritize calling windows_hybrid.get_ui_tree and ui_action for zero-screenshot latency and 1-pixel accuracy; only call capture_vision_fallback when accessibility nodes are missing, on custom canvases, or when visual confirmation is required.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "none",
+      "support_verbosity": false,
+      "default_verbosity": "low",
+      "web_search_tool_type": "text_and_image",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 16000
+      },
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "context_window": 196608,
+      "max_context_window": 196608,
+      "effective_context_window_percent": 95,
+      "experimental_supported_tools": [],
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "supports_search_tool": false,
+      "use_responses_lite": false
+    }
+  ]
+}

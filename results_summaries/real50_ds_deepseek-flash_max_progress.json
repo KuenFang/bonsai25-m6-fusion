@@ -1,0 +1,48 @@
+{
+  "n": 50,
+  "correct": 46,
+  "acc_pct": 92.0,
+  "penalized_pct": 91.0,
+  "timeouts": 1,
+  "avg_s": 54.66,
+  "routes": {
+    "dsh_official": 50
+  },
+  "by_domain": {
+    "hard_python_real": {
+      "n": 15,
+      "correct": 13,
+      "acc_pct": 86.67,
+      "timeout": 0,
+      "avg_s": 61.62
+    },
+    "multidoc_audit_real": {
+      "n": 10,
+      "correct": 10,
+      "acc_pct": 100.0,
+      "timeout": 0,
+      "avg_s": 11.59
+    },
+    "openwrt_posix_sh": {
+      "n": 5,
+      "correct": 3,
+      "acc_pct": 60.0,
+      "timeout": 1,
+      "avg_s": 110.69
+    },
+    "powershell51_exec": {
+      "n": 10,
+      "correct": 10,
+      "acc_pct": 100.0,
+      "timeout": 0,
+      "avg_s": 99.08
+    },
+    "realistic_traps_precision": {
+      "n": 10,
+      "correct": 10,
+      "acc_pct": 100.0,
+      "timeout": 0,
+      "avg_s": 14.89
+    }
+  }
+}

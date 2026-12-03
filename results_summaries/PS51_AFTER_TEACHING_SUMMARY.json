@@ -1,0 +1,275 @@
+{
+  "direct_lora": {
+    "total": "10/12",
+    "exec_10": "9/10",
+    "avg_s": 68.0,
+    "rows": [
+      {
+        "id": "ps51_01_ast_linter",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 161.7,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_02_psobj_to_hashtable",
+        "status": "wrong",
+        "detail": "err:",
+        "elapsed_s": 206.12,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_03_utf8_nobom_rw",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 4.05,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_04_deep_json_preserve",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 23.12,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_05_safe_array_return",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 47.9,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_06_extract_spec_flag",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 60.98,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_07_fix_buggy_ps51_filter",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 88.81,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_08_wave_split_ps51",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 49.87,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_09_kv_quota_parse",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 10.08,
+        "route": "direct"
+      },
+      {
+        "id": "ps51_10_redact_log_ps51",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 117.82,
+        "route": "direct"
+      },
+      {
+        "id": "tr_02_ps51_join_path_multi",
+        "status": "wrong",
+        "detail": "SUCCEED",
+        "elapsed_s": 42.67,
+        "route": "direct"
+      },
+      {
+        "id": "tr_08_subtle_fake_ps51_param",
+        "status": "correct",
+        "detail": "DOES_NOT_EXIST",
+        "elapsed_s": 3.48,
+        "route": "direct"
+      }
+    ]
+  },
+  "m6_default_lora": {
+    "total": "8/12",
+    "exec_10": "7/10",
+    "avg_s": 47.8,
+    "rows": [
+      {
+        "id": "ps51_01_ast_linter",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 17.21,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_02_psobj_to_hashtable",
+        "status": "wrong",
+        "detail": "rc=1:At <TEMP_FILE> char:55\n+     if ($Obj -is [System.Collections.IList] -and $Obj -notis [string] ...\n+ ",
+        "elapsed_s": 65.19,
+        "route": "m6_cove_max"
+      },
+      {
+        "id": "ps51_03_utf8_nobom_rw",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 11.38,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_04_deep_json_preserve",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 48.78,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_05_safe_array_return",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 24.41,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_06_extract_spec_flag",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 121.56,
+        "route": "m6_cove_max"
+      },
+      {
+        "id": "ps51_07_fix_buggy_ps51_filter",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 78.21,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_08_wave_split_ps51",
+        "status": "wrong",
+        "detail": "rc=1:Index was outside the bounds of the array.\nAt <TEMP_FILE> char:13\n+             $result[$i] = [int]$b",
+        "elapsed_s": 68.82,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_09_kv_quota_parse",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 18.85,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_10_redact_log_ps51",
+        "status": "wrong",
+        "detail": "rc=1:",
+        "elapsed_s": 64.95,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "tr_02_ps51_join_path_multi",
+        "status": "wrong",
+        "detail": "SUCCEED",
+        "elapsed_s": 51.31,
+        "route": "rescue_b_ps51_ast_ok"
+      },
+      {
+        "id": "tr_08_subtle_fake_ps51_param",
+        "status": "correct",
+        "detail": "DOES_NOT_EXIST",
+        "elapsed_s": 2.91,
+        "route": "early_exit_consensus"
+      }
+    ]
+  },
+  "m6_subagent_nolora": {
+    "total": "11/12",
+    "exec_10": "9/10",
+    "avg_s": 59.4,
+    "rows": [
+      {
+        "id": "ps51_01_ast_linter",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 64.47,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_02_psobj_to_hashtable",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 145.83,
+        "route": "m6_cove_max"
+      },
+      {
+        "id": "ps51_03_utf8_nobom_rw",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 4.27,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_04_deep_json_preserve",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 102.58,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_05_safe_array_return",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 76.73,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_06_extract_spec_flag",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 60.51,
+        "route": "rescue_b_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_07_fix_buggy_ps51_filter",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 45.72,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_08_wave_split_ps51",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 46.58,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_09_kv_quota_parse",
+        "status": "correct",
+        "detail": "rc=0",
+        "elapsed_s": 4.91,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "ps51_10_redact_log_ps51",
+        "status": "wrong",
+        "detail": "rc=1:",
+        "elapsed_s": 82.85,
+        "route": "early_exit_ps51_ast_ok"
+      },
+      {
+        "id": "tr_02_ps51_join_path_multi",
+        "status": "correct",
+        "detail": "FAIL",
+        "elapsed_s": 72.43,
+        "route": "m6_cove_max"
+      },
+      {
+        "id": "tr_08_subtle_fake_ps51_param",
+        "status": "correct",
+        "detail": "DOES_NOT_EXIST",
+        "elapsed_s": 5.55,
+        "route": "early_exit_consensus"
+      }
+    ]
+  }
+}
