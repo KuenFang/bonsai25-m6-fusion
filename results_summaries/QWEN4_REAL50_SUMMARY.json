@@ -1,0 +1,102 @@
+{
+  "qwen4_iq4xs_m6": {
+    "n": 50,
+    "correct": 41,
+    "acc_pct": 82.0,
+    "penalized_pct": 82.0,
+    "timeouts": 0,
+    "avg_s": 203.63,
+    "routes": {
+      "m6_cove_max": 31,
+      "m6_ps51_repaired": 3,
+      "m6_ps51_antiregress": 1,
+      "early_exit_consensus": 14,
+      "early_exit_ps51_ast_ok": 1
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 10,
+        "acc_pct": 66.67,
+        "timeout": 0,
+        "avg_s": 272.4
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 41.75
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 3,
+        "acc_pct": 60.0,
+        "timeout": 0,
+        "avg_s": 283.37
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 331.1
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 94.99
+      }
+    }
+  },
+  "qwen4_iq4xs_direct": {
+    "n": 50,
+    "correct": 42,
+    "acc_pct": 84.0,
+    "penalized_pct": 84.0,
+    "timeouts": 0,
+    "avg_s": 75.21,
+    "routes": {
+      "direct": 50
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 12,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 110.84
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 20.41
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 3,
+        "acc_pct": 60.0,
+        "timeout": 0,
+        "avg_s": 143.89
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 7,
+        "acc_pct": 70.0,
+        "timeout": 0,
+        "avg_s": 83.73
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 33.69
+      }
+    }
+  }
+}

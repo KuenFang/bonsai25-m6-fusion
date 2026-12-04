@@ -34,10 +34,34 @@
 | **`OOD-100` 四類盲測**（防過擬合） | 原版 `M5` 改錯 `10/100` | **`M5.2` 四戰全勝、`0/100` 零回退** | `SuperGPQA 56% / MBPP+ 88% / IFEval 80% / SimpleQA -12` | 驗證非對單一榜單過擬合 |
 | **`Real-Past-50` 真實硬核任務**（補 PS5.1 後） | `82.0%` (`41/50`) | **`92.0%`** (`46/50`, `M6 NoLoRA`, `0` 逾時) | **`DeepSeek-V4.1-Flash Max = 92.0%`**（扣 1 逾時 `91.0%`） | **與 V4.1-Flash Max 同分**，均速更快（`59.4s` vs `84.3s` 於 PS5.1 復測） |
 
+### `Real-Past-50` 跨代實測對決（Bonsai 2.5 27B vs Qwen4-35B-A3B vs DeepSeek-V4.1-Flash Max）
+
+為驗證新發佈的 **Qwen4-35B-A3B**（35B MoE / 3B 激活＋20B SSD 懶載入 N-gram 查表，AA `v5.0.2 = 25`）在同張 **RTX 5070 Ti 16 GB ＋ 32 GB LPDDR5X-8400 ＋ NVMe SSD** 上的真實戰力，我們以完全相同的評分器對其 `UD-IQ4_XS`（19.11 GiB 本體＋10.73 GiB SSD 查表＋`8 GiB` GPU 動態熱專家快取＋MTP）進行了 `4K` 與**公平滿血 `32K` 思考額度補考**（詳見 `results_summaries/QWEN4_REAL50_SUMMARY.json` 與 `*_32k_rerun.json`）：
+
+| 排名 | 模型與配置 | 原始準確率 | 逾時 | 扣逾時罰分 | Python (15) | PS 5.1 (10) | POSIX (5) | 多文件 (10) | 陷阱 (10) | 均耗時 / 資源體感 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 🥇 **1** | **Bonsai 2.5 27B + `M6 NoLoRA`** *(補 PS5.1)* | **`46/50` (`92.0%`)** | **`0`** | **`92.0%`** | `12/15` | `9/10` | **`5/5`** | `10/10` | `10/10` | **`~78s`**｜全駐 16G VRAM｜4 路＋R18 |
+| 🥈 **2** | **DeepSeek-V4.1-Flash Max** *(官方雲端)* | **`46/50` (`92.0%`)** | `1` | `91.0%` | **`13/15`** | **`10/10`** | `3/5` | `10/10` | `10/10` | **`54.7s`**｜雲端計費 |
+| 🥉 **3** | **Qwen4-35B-A3B (`UD-IQ4_XS`) Direct 32K** *(無 M6)* | **`45/50` (`90.0%`)** *(4K: `84%`)* | `1` | `89.0%` | **`13/15`** | `8/10` | `4/5` | `10/10` | `10/10` | 4K `75s` / 32K 難題 `140–600s`｜吃緊 32G RAM |
+| **4** | **Qwen4-35B-A3B (`UD-IQ4_XS`) M6 32K** *(有 M6)* | `43/50` (`86.0%`) *(4K: `82%`)* | `2` | `84.0%` | `11/15` | `9/10` | `3/5` | `10/10` | `10/10` | 4K `204s` / 32K 難題 `221–600s` |
+
 ### 關鍵工程發現
 1. **LoRA 精度稅（Precision Tax）**：在硬核程式／PowerShell 5.1／細微 API 陷阱題（`Real-Past-50`）上，開無審查 LoRA（`scale=1.0`）會造成約 **`-8%`** 精度損耗（`80%` vs `88%`）。因此本閘道器提供獨立 model ID `bonsai2.5-27b-nolora`，並強制 **Step 2 盲核永遠鎖定 `scale=0` 原版腦**。
 2. **非對稱最強終審（`high → medium → max 32K`）**：解決多輪反思常見的「弱終審把對的答案改錯」問題，將 `OOD-100` 回退率從 `10/100` 壓至 **`0/100`**。
 3. **PowerShell 5.1 專項強化＋真實 AST 接地**：透過 `docs/PS51_PLAYBOOK.md` 加上閘道器內建 `powershell.exe` `Parser::ParseInput` 靜態語法樹檢查，將 `PS5.1` 實機執行通過率從 `6/10 → 9/10`（直連）與 `7/10 → 9/10`（M6 NoLoRA）。
+4. **密集 27B vs 稀疏 3B-Active MoE 在 M6 上的適配差異**：`Bonsai 2.5 27B` 全駐 VRAM（單路 `173 tok/s`、4 路 `737+ tok/s`）且單輪思考精練，疊上 5 步 M6 能零逾時大漲 `+10%`（`82% → 92%`）；而 `Qwen4-35B-A3B` 單輪 32K 已相當囉嗦（難題動輒 1.3 萬–2 萬 tokens），在 16 GB 卡溢層 RAM 下跑 **單輪 `Direct 32K`（`90.0%`）** 反而比硬套 5 步 M6（`86.0%`, 2 逾時）更準且更快。
+
+---
+
+## 後續路線與展望（Roadmap：以等待「帶查表的 27B」為主）
+
+綜合本次 **Bonsai 2.5 27B** 與 **Qwen4-35B-A3B（含 20B SSD N-gram 查表）** 的完整實測，我們對 16 GB 單卡本機部署的長期主線已非常明確——**後續將以等待「帶有 SSD 查表（N-gram / Engram）的 27B 級低位元模型」為主**：
+
+- **為什麼不改用 35B-A3B 取代 27B？** 3B 激活的 MoE 雖具備優秀的長程 Agent（DeepSWE）與 1M 長文能力，但在 16 GB 顯存上仍須將部分專家溢層至系統 RAM，導致速度落後全駐顯存模型 2–3 倍、無法輕鬆 4 路併發，且單檔高密度演算法與嚴格語法細節仍略遜於 27B 全激活稠密模型。
+- **為什麼「帶查表的 27B（如三元／2-bit 27B ＋ 獨立 N-gram / Engram 查表）」是 16 GB 單卡終極解？**
+  1. **本體（~7–10 GB）100% 全駐 16 GB VRAM**：保留 27B 全激活單步高密度推理、4 路高併發與極速 M6 雙路並行紅利；
+  2. **獨立 N-gram / Engram 查表直讀 NVMe SSD**：幾乎不佔 VRAM 就能大幅擴充參數記憶容量，直接補齊目前 2-bit 27B 在冷門百科事實（`SimpleQA` / 長尾知識）上最大的物理短板；
+  3. **疊加本專案的 M6 Fusion ＋ 領域 AST 接地**：預期能在單張 16 GB 消費卡上同時兼顧速度、多併發、硬核寫碼與長尾事實準確率。
 
 ---
 
@@ -137,6 +161,7 @@ python gateway/test_m6_gateway_e2e.py
 
 ### 2. 底座模型、推理生態與相依套件
 - **Ternary Bonsai 2.5 27B**（PrismML）：[prism-ml/Ternary-Bonsai-2.5-27B-GGUF](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) · [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) · [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp)
+- **Qwen4-35B-A3B 對照模型與 NInfer / GGUF 生態**：[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) · [iamwavecut/ninfer-all](https://github.com/iamwavecut/ninfer-all) · [WaveCut/Qwen4-35B-A3B-UD-Q4_K_M-NInfer-v3](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-Q4_K_M-NInfer-v3)
 - **Python 閘道器與非同步 I/O**：[FastAPI](https://github.com/fastapi/fastapi)、[Uvicorn](https://github.com/encode/uvicorn)、[aiohttp](https://github.com/aio-libs/aiohttp)
 - **PowerShell 5.1 AST 語法樹解析**：Windows 內建 `.NET` `System.Management.Automation.Language.Parser::ParseInput`（[Microsoft Learn PowerShell 文件](https://learn.microsoft.com/powershell/scripting/overview)）
 

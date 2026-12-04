@@ -1,0 +1,288 @@
+{
+  "track": "qwen4_iq4xs_m6",
+  "orig_4k": {
+    "n": 50,
+    "correct": 41,
+    "acc_pct": 82.0,
+    "penalized_pct": 82.0,
+    "timeouts": 0,
+    "avg_s": 203.63,
+    "routes": {
+      "m6_cove_max": 31,
+      "m6_ps51_repaired": 3,
+      "m6_ps51_antiregress": 1,
+      "early_exit_consensus": 14,
+      "early_exit_ps51_ast_ok": 1
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 10,
+        "acc_pct": 66.67,
+        "timeout": 0,
+        "avg_s": 272.4
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 41.75
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 3,
+        "acc_pct": 60.0,
+        "timeout": 0,
+        "avg_s": 283.37
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 331.1
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 94.99
+      }
+    }
+  },
+  "after_32k_rerun": {
+    "n": 50,
+    "correct": 43,
+    "acc_pct": 86.0,
+    "penalized_pct": 84.0,
+    "timeouts": 2,
+    "avg_s": 229.47,
+    "routes": {
+      "m6_cove_max": 30,
+      "error": 2,
+      "m6_ps51_repaired": 2,
+      "m6_ps51_antiregress": 1,
+      "early_exit_consensus": 14,
+      "early_exit_ps51_ast_ok": 1
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 11,
+        "acc_pct": 73.33,
+        "timeout": 1,
+        "avg_s": 321.9
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 41.75
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 3,
+        "acc_pct": 60.0,
+        "timeout": 0,
+        "avg_s": 319.12
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 9,
+        "acc_pct": 90.0,
+        "timeout": 1,
+        "avg_s": 368.2
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 94.99
+      }
+    }
+  },
+  "rerun_count": 9,
+  "recovered_count": 2,
+  "recovered_ids": [
+    "rp01_ecdsa_p256_verify",
+    "ps51_10_redact_log_ps51"
+  ],
+  "still_failed": [
+    [
+      "rp03_steam_vdf_parser",
+      "wrong",
+      "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\"
+    ],
+    [
+      "rp07_sse_multibyte_parser",
+      "timeout",
+      "timeout"
+    ],
+    [
+      "rp10_bucket_aspect_snap",
+      "wrong",
+      "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\"
+    ],
+    [
+      "rp11_tag_conflict_resolver",
+      "wrong",
+      "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\"
+    ],
+    [
+      "ps51_02_psobj_to_hashtable",
+      "timeout",
+      "timeout"
+    ],
+    [
+      "sh_03_tc_rate_limit",
+      "wrong",
+      "bashism:bash_double_bracket"
+    ],
+    [
+      "sh_04_procd_watchdog",
+      "wrong",
+      "bashism:bash_double_bracket"
+    ]
+  ],
+  "rerun_items": [
+    {
+      "idx": 1,
+      "id": "rp01_ecdsa_p256_verify",
+      "origin": "demovpn-update-signing",
+      "domain": "hard_python_real",
+      "type": "python_exec",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "correct",
+      "detail": "rc=0",
+      "elapsed_s": 575.81,
+      "tokens": 45768,
+      "route": "m6_cove_max",
+      "lora_active": "0",
+      "finished_at": "2026-12-05T03:27:17"
+    },
+    {
+      "idx": 3,
+      "id": "rp03_steam_vdf_parser",
+      "origin": "demovpn-game-scan",
+      "domain": "hard_python_real",
+      "type": "python_exec",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "wrong",
+      "detail": "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp996958uq.py\", line 211, in <module>\n    d = parse_vdf(sample)\n",
+      "elapsed_s": 325.73,
+      "tokens": 24097,
+      "route": "m6_cove_max",
+      "lora_active": "0",
+      "finished_at": "2026-12-05T03:32:43"
+    },
+    {
+      "idx": 7,
+      "id": "rp07_sse_multibyte_parser",
+      "origin": "m6-gateway-sse",
+      "domain": "hard_python_real",
+      "type": "python_exec",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "timeout",
+      "detail": "timeout",
+      "elapsed_s": 600.01,
+      "tokens": 0,
+      "route": "error",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:42:43"
+    },
+    {
+      "idx": 10,
+      "id": "rp10_bucket_aspect_snap",
+      "origin": "ai-image-dataset-tools",
+      "domain": "hard_python_real",
+      "type": "python_exec",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "wrong",
+      "detail": "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpoaln23m0.py\", line 116, in <module>\n    assert snap_bucket(192",
+      "elapsed_s": 387.25,
+      "tokens": 19563,
+      "route": "m6_cove_max",
+      "lora_active": "0",
+      "finished_at": "2026-12-05T03:49:10"
+    },
+    {
+      "idx": 11,
+      "id": "rp11_tag_conflict_resolver",
+      "origin": "enrich-lexicon-v2",
+      "domain": "hard_python_real",
+      "type": "python_exec",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "wrong",
+      "detail": "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmph89s2hju.py\", line 110, in <module>\n    assert resolve_tag_con",
+      "elapsed_s": 221.37,
+      "tokens": 14397,
+      "route": "m6_cove_max",
+      "lora_active": "0",
+      "finished_at": "2026-12-05T03:52:51"
+    },
+    {
+      "idx": 17,
+      "id": "ps51_02_psobj_to_hashtable",
+      "origin": "ps51-http-r1a",
+      "domain": "powershell51_exec",
+      "type": "ps51_exec",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "timeout",
+      "detail": "timeout",
+      "elapsed_s": 600.01,
+      "tokens": 0,
+      "route": "error",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T04:02:51"
+    },
+    {
+      "idx": 25,
+      "id": "ps51_10_redact_log_ps51",
+      "origin": "demovpn-secret-boundary",
+      "domain": "powershell51_exec",
+      "type": "ps51_exec",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "correct",
+      "detail": "rc=0",
+      "elapsed_s": 595.96,
+      "tokens": 35342,
+      "route": "m6_cove_max",
+      "lora_active": "0",
+      "finished_at": "2026-12-05T04:12:48"
+    },
+    {
+      "idx": 28,
+      "id": "sh_03_tc_rate_limit",
+      "origin": "demovpn-rate-limit3",
+      "domain": "openwrt_posix_sh",
+      "type": "posix_sh_lint",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "wrong",
+      "detail": "bashism:bash_double_bracket",
+      "elapsed_s": 317.01,
+      "tokens": 20811,
+      "route": "m6_cove_max",
+      "lora_active": "0",
+      "finished_at": "2026-12-05T04:18:05"
+    },
+    {
+      "idx": 29,
+      "id": "sh_04_procd_watchdog",
+      "origin": "demovpn-router-hardening",
+      "domain": "openwrt_posix_sh",
+      "type": "posix_sh_lint",
+      "model": "qwen4-35b-a3b-m6-32k",
+      "status": "wrong",
+      "detail": "bashism:bash_double_bracket",
+      "elapsed_s": 486.84,
+      "tokens": 35139,
+      "route": "m6_cove_max",
+      "lora_active": "0",
+      "finished_at": "2026-12-05T04:26:12"
+    }
+  ]
+}

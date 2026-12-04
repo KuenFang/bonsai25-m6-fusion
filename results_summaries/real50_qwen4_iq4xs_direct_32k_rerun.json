@@ -1,0 +1,256 @@
+{
+  "track": "qwen4_iq4xs_direct",
+  "orig_4k": {
+    "n": 50,
+    "correct": 42,
+    "acc_pct": 84.0,
+    "penalized_pct": 84.0,
+    "timeouts": 0,
+    "avg_s": 75.21,
+    "routes": {
+      "direct": 50
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 12,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 110.84
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 20.41
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 3,
+        "acc_pct": 60.0,
+        "timeout": 0,
+        "avg_s": 143.89
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 7,
+        "acc_pct": 70.0,
+        "timeout": 0,
+        "avg_s": 83.73
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 33.69
+      }
+    }
+  },
+  "after_32k_rerun": {
+    "n": 50,
+    "correct": 45,
+    "acc_pct": 90.0,
+    "penalized_pct": 89.0,
+    "timeouts": 1,
+    "avg_s": 104.74,
+    "routes": {
+      "direct": 49,
+      "error": 1
+    },
+    "by_domain": {
+      "hard_python_real": {
+        "n": 15,
+        "correct": 13,
+        "acc_pct": 86.67,
+        "timeout": 0,
+        "avg_s": 167.12
+      },
+      "multidoc_audit_real": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 20.41
+      },
+      "openwrt_posix_sh": {
+        "n": 5,
+        "correct": 4,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 164.19
+      },
+      "powershell51_exec": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 1,
+        "avg_s": 136.81
+      },
+      "realistic_traps_precision": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 33.69
+      }
+    }
+  },
+  "rerun_count": 8,
+  "recovered_count": 3,
+  "recovered_ids": [
+    "rp01_ecdsa_p256_verify",
+    "ps51_08_wave_split_ps51",
+    "sh_02_iptables_killswitch"
+  ],
+  "still_failed": [
+    [
+      "rp03_steam_vdf_parser",
+      "wrong",
+      "rc=1:"
+    ],
+    [
+      "rp10_bucket_aspect_snap",
+      "wrong",
+      "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\"
+    ],
+    [
+      "ps51_02_psobj_to_hashtable",
+      "timeout",
+      "timeout"
+    ],
+    [
+      "ps51_10_redact_log_ps51",
+      "wrong",
+      "rc=1:"
+    ],
+    [
+      "sh_03_tc_rate_limit",
+      "wrong",
+      "bashism:bash_double_bracket"
+    ]
+  ],
+  "rerun_items": [
+    {
+      "idx": 1,
+      "id": "rp01_ecdsa_p256_verify",
+      "origin": "demovpn-update-signing",
+      "domain": "hard_python_real",
+      "type": "python_exec",
+      "model": "qwen4-35b-a3b-direct-32k",
+      "status": "correct",
+      "detail": "rc=0",
+      "elapsed_s": 352.33,
+      "tokens": 13075,
+      "route": "direct",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:02:02"
+    },
+    {
+      "idx": 3,
+      "id": "rp03_steam_vdf_parser",
+      "origin": "demovpn-game-scan",
+      "domain": "hard_python_real",
+      "type": "python_exec",
+      "model": "qwen4-35b-a3b-direct-32k",
+      "status": "wrong",
+      "detail": "rc=1:",
+      "elapsed_s": 400.57,
+      "tokens": 14613,
+      "route": "direct",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:02:51"
+    },
+    {
+      "idx": 10,
+      "id": "rp10_bucket_aspect_snap",
+      "origin": "ai-image-dataset-tools",
+      "domain": "hard_python_real",
+      "type": "python_exec",
+      "model": "qwen4-35b-a3b-direct-32k",
+      "status": "wrong",
+      "detail": "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpd7b0sf8m.py\", line 195, in <module>\n    assert snap_bucket(192",
+      "elapsed_s": 521.04,
+      "tokens": 19428,
+      "route": "direct",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:10:44"
+    },
+    {
+      "idx": 17,
+      "id": "ps51_02_psobj_to_hashtable",
+      "origin": "ps51-http-r1a",
+      "domain": "powershell51_exec",
+      "type": "ps51_exec",
+      "model": "qwen4-35b-a3b-direct-32k",
+      "status": "timeout",
+      "detail": "timeout",
+      "elapsed_s": 600.01,
+      "tokens": 0,
+      "route": "error",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:12:51"
+    },
+    {
+      "idx": 23,
+      "id": "ps51_08_wave_split_ps51",
+      "origin": "local-codex-waves",
+      "domain": "powershell51_exec",
+      "type": "ps51_exec",
+      "model": "qwen4-35b-a3b-direct-32k",
+      "status": "correct",
+      "detail": "rc=0",
+      "elapsed_s": 159.71,
+      "tokens": 5569,
+      "route": "direct",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:13:24"
+    },
+    {
+      "idx": 25,
+      "id": "ps51_10_redact_log_ps51",
+      "origin": "demovpn-secret-boundary",
+      "domain": "powershell51_exec",
+      "type": "ps51_exec",
+      "model": "qwen4-35b-a3b-direct-32k",
+      "status": "wrong",
+      "detail": "rc=1:",
+      "elapsed_s": 149.3,
+      "tokens": 5140,
+      "route": "direct",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:15:20"
+    },
+    {
+      "idx": 27,
+      "id": "sh_02_iptables_killswitch",
+      "origin": "demovpn-router-hardening",
+      "domain": "openwrt_posix_sh",
+      "type": "posix_sh_lint",
+      "model": "qwen4-35b-a3b-direct-32k",
+      "status": "correct",
+      "detail": "posix_ok",
+      "elapsed_s": 249.58,
+      "tokens": 9267,
+      "route": "direct",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:17:33"
+    },
+    {
+      "idx": 28,
+      "id": "sh_03_tc_rate_limit",
+      "origin": "demovpn-rate-limit3",
+      "domain": "openwrt_posix_sh",
+      "type": "posix_sh_lint",
+      "model": "qwen4-35b-a3b-direct-32k",
+      "status": "wrong",
+      "detail": "bashism:bash_double_bracket",
+      "elapsed_s": 140.19,
+      "tokens": 5663,
+      "route": "direct",
+      "lora_active": "?",
+      "finished_at": "2026-12-05T03:17:40"
+    }
+  ]
+}
