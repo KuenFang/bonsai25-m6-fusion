@@ -1,0 +1,68 @@
+[
+  {
+    "idx": 3,
+    "id": "rp03_steam_vdf_parser",
+    "domain": "hard_python_real",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "status": "wrong",
+    "detail": "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp7njlo89i.py\", line 122, in <module>\n    d = parse_vdf(sample)\n",
+    "elapsed_s": 83.84,
+    "content_len": 3051,
+    "finished_at": "2026-12-05T04:46:48"
+  },
+  {
+    "idx": 10,
+    "id": "rp10_bucket_aspect_snap",
+    "domain": "hard_python_real",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "status": "wrong",
+    "detail": "rc=1:Traceback (most recent call last):\n  File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpldk2sblo.py\", line 46, in <module>\n    assert snap_bucket(1920",
+    "elapsed_s": 72.82,
+    "content_len": 1234,
+    "finished_at": "2026-12-05T04:46:37"
+  },
+  {
+    "idx": 11,
+    "id": "rp11_tag_conflict_resolver",
+    "domain": "hard_python_real",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "status": "correct",
+    "detail": "rc=0",
+    "elapsed_s": 59.22,
+    "content_len": 999,
+    "finished_at": "2026-12-05T04:46:23"
+  },
+  {
+    "idx": 25,
+    "id": "ps51_10_redact_log_ps51",
+    "domain": "powershell51_exec",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "status": "wrong",
+    "detail": "rc=1:",
+    "elapsed_s": 68.92,
+    "content_len": 300,
+    "finished_at": "2026-12-05T04:50:10"
+  },
+  {
+    "idx": 27,
+    "id": "sh_02_iptables_killswitch",
+    "domain": "openwrt_posix_sh",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "status": "correct",
+    "detail": "posix_ok",
+    "elapsed_s": 115.01,
+    "content_len": 705,
+    "finished_at": "2026-12-05T04:48:32"
+  },
+  {
+    "idx": 28,
+    "id": "sh_03_tc_rate_limit",
+    "domain": "openwrt_posix_sh",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "status": "correct",
+    "detail": "posix_ok",
+    "elapsed_s": 82.88,
+    "content_len": 622,
+    "finished_at": "2026-12-05T04:51:48"
+  }
+]

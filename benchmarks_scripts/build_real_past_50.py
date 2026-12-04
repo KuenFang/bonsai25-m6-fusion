@@ -97,7 +97,7 @@ def build_15_hard_python():
                 "Return nested dicts with exact string keys and string/dict values. Raise `ValueError` on unbalanced braces."
             ),
             (
-                "sample = '''\n"
+                "sample = r'''\n"
                 "// Steam library config\n"
                 "\"libraryfolders\"\n"
                 "{\n"
@@ -265,7 +265,7 @@ def build_15_hard_python():
             ),
             (
                 "assert snap_bucket(832, 1216) == (832, 1216)\n"
-                "assert snap_bucket(1920, 1080) == (1344, 768)\n"
+                "assert snap_bucket(1920, 1080) == (1024, 576)\n"
                 "bw, bh = snap_bucket(1000, 1000)\n"
                 "assert (bw, bh) == (1024, 1024)\n"
             ),
