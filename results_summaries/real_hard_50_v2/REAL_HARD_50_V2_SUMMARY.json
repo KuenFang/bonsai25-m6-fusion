@@ -165,7 +165,7 @@
     {
       "rank": 4,
       "model": "Bonsai 2.5 27B + M6 NoLoRA",
-      "deployment": "local RTX 5070 Ti 16 GB",
+      "deployment": "local RTX 5070 Ti 16 GB (2w x M6 dual-lane = 4 GPU lanes, 78.5 min wall, 94.2s/item, 414.9 tok/s agg)",
       "n": 50,
       "correct": 34,
       "acc_pct": 68.0,
