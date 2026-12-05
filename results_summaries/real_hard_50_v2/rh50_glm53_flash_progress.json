@@ -1,0 +1,49 @@
+{
+  "name": "glm53_flash",
+  "rate_limit_hits": 0,
+  "summary": {
+    "n": 50,
+    "correct": 34,
+    "acc_pct": 68.0,
+    "penalized_pct": 68.0,
+    "timeouts": 0,
+    "avg_s": 81.34,
+    "by_domain": {
+      "exec_shell_protocol": {
+        "n": 10,
+        "correct": 9,
+        "acc_pct": 90.0,
+        "timeout": 0,
+        "avg_s": 30.99
+      },
+      "hard_python_stress": {
+        "n": 10,
+        "correct": 7,
+        "acc_pct": 70.0,
+        "timeout": 0,
+        "avg_s": 166.44
+      },
+      "long_context_forensics": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 54.76
+      },
+      "multi_file_patch": {
+        "n": 10,
+        "correct": 5,
+        "acc_pct": 50.0,
+        "timeout": 0,
+        "avg_s": 47.94
+      },
+      "ps51_hard_exec": {
+        "n": 10,
+        "correct": 5,
+        "acc_pct": 50.0,
+        "timeout": 0,
+        "avg_s": 106.57
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "qwen4_udiq4xs_llamacpp_diag3",
+  "summary": {
+    "n": 3,
+    "correct": 1,
+    "acc_pct": 33.33,
+    "penalized_pct": 33.33,
+    "timeouts": 0,
+    "avg_s": 208.13,
+    "by_domain": {
+      "hard_python_stress": {
+        "n": 3,
+        "correct": 1,
+        "acc_pct": 33.33,
+        "timeout": 0,
+        "avg_s": 208.13
+      }
+    }
+  }
+}

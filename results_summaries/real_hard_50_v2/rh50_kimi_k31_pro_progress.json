@@ -1,0 +1,48 @@
+{
+  "name": "kimi_k31_pro",
+  "summary": {
+    "n": 50,
+    "correct": 46,
+    "acc_pct": 92.0,
+    "penalized_pct": 92.0,
+    "timeouts": 0,
+    "avg_s": 181.54,
+    "by_domain": {
+      "exec_shell_protocol": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 134.02
+      },
+      "hard_python_stress": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 248.05
+      },
+      "long_context_forensics": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 79.77
+      },
+      "multi_file_patch": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 236.65
+      },
+      "ps51_hard_exec": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 209.2
+      }
+    }
+  }
+}

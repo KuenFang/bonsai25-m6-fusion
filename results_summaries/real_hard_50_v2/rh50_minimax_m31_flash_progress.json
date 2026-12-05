@@ -1,0 +1,49 @@
+{
+  "name": "minimax_m31_flash",
+  "rate_limit_hits": 1,
+  "summary": {
+    "n": 50,
+    "correct": 42,
+    "acc_pct": 84.0,
+    "penalized_pct": 83.0,
+    "timeouts": 1,
+    "avg_s": 283.43,
+    "by_domain": {
+      "exec_shell_protocol": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 165.94
+      },
+      "hard_python_stress": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 1,
+        "avg_s": 478.75
+      },
+      "long_context_forensics": {
+        "n": 10,
+        "correct": 9,
+        "acc_pct": 90.0,
+        "timeout": 0,
+        "avg_s": 39.03
+      },
+      "multi_file_patch": {
+        "n": 10,
+        "correct": 7,
+        "acc_pct": 70.0,
+        "timeout": 0,
+        "avg_s": 313.02
+      },
+      "ps51_hard_exec": {
+        "n": 10,
+        "correct": 8,
+        "acc_pct": 80.0,
+        "timeout": 0,
+        "avg_s": 420.43
+      }
+    }
+  }
+}

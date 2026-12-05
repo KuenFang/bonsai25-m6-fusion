@@ -1,0 +1,34 @@
+{
+  "name": "qwen4_compact_strata",
+  "summary": {
+    "n": 22,
+    "correct": 2,
+    "acc_pct": 9.09,
+    "penalized_pct": 9.09,
+    "timeouts": 0,
+    "avg_s": 156.07,
+    "by_domain": {
+      "hard_python_stress": {
+        "n": 10,
+        "correct": 2,
+        "acc_pct": 20.0,
+        "timeout": 0,
+        "avg_s": 145.25
+      },
+      "multi_file_patch": {
+        "n": 10,
+        "correct": 0,
+        "acc_pct": 0.0,
+        "timeout": 0,
+        "avg_s": 163.08
+      },
+      "ps51_hard_exec": {
+        "n": 2,
+        "correct": 0,
+        "acc_pct": 0.0,
+        "timeout": 0,
+        "avg_s": 175.1
+      }
+    }
+  }
+}

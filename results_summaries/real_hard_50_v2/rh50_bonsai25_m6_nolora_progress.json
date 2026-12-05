@@ -1,0 +1,48 @@
+{
+  "name": "bonsai25_m6_nolora",
+  "summary": {
+    "n": 50,
+    "correct": 34,
+    "acc_pct": 68.0,
+    "penalized_pct": 68.0,
+    "timeouts": 0,
+    "avg_s": 183.1,
+    "by_domain": {
+      "exec_shell_protocol": {
+        "n": 10,
+        "correct": 7,
+        "acc_pct": 70.0,
+        "timeout": 0,
+        "avg_s": 148.5
+      },
+      "hard_python_stress": {
+        "n": 10,
+        "correct": 9,
+        "acc_pct": 90.0,
+        "timeout": 0,
+        "avg_s": 274.42
+      },
+      "long_context_forensics": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 68.92
+      },
+      "multi_file_patch": {
+        "n": 10,
+        "correct": 4,
+        "acc_pct": 40.0,
+        "timeout": 0,
+        "avg_s": 223.05
+      },
+      "ps51_hard_exec": {
+        "n": 10,
+        "correct": 4,
+        "acc_pct": 40.0,
+        "timeout": 0,
+        "avg_s": 200.63
+      }
+    }
+  }
+}

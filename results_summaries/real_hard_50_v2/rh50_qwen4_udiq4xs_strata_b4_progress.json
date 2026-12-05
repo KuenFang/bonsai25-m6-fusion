@@ -1,0 +1,48 @@
+{
+  "name": "qwen4_udiq4xs_strata_b4",
+  "summary": {
+    "n": 50,
+    "correct": 32,
+    "acc_pct": 64.0,
+    "penalized_pct": 64.0,
+    "timeouts": 0,
+    "avg_s": 170.33,
+    "by_domain": {
+      "exec_shell_protocol": {
+        "n": 10,
+        "correct": 7,
+        "acc_pct": 70.0,
+        "timeout": 0,
+        "avg_s": 94.89
+      },
+      "hard_python_stress": {
+        "n": 10,
+        "correct": 6,
+        "acc_pct": 60.0,
+        "timeout": 0,
+        "avg_s": 243.57
+      },
+      "long_context_forensics": {
+        "n": 10,
+        "correct": 10,
+        "acc_pct": 100.0,
+        "timeout": 0,
+        "avg_s": 39.43
+      },
+      "multi_file_patch": {
+        "n": 10,
+        "correct": 5,
+        "acc_pct": 50.0,
+        "timeout": 0,
+        "avg_s": 209.89
+      },
+      "ps51_hard_exec": {
+        "n": 10,
+        "correct": 4,
+        "acc_pct": 40.0,
+        "timeout": 0,
+        "avg_s": 263.87
+      }
+    }
+  }
+}

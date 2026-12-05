@@ -33,6 +33,7 @@
 | **`AA-Omniscience 300`**（抗幻覺） | `-34.67`（幻覺 `48.0%`） | **`-7.00`**（幻覺 `17.7%`） | `GLM-5.3-Flash R1 = -15.00` | 幻覺率砍掉超過六成 |
 | **`OOD-100` 四類盲測**（防過擬合） | 原版 `M5` 改錯 `10/100` | **`M5.2` 四戰全勝、`0/100` 零回退** | `SuperGPQA 56% / MBPP+ 88% / IFEval 80% / SimpleQA -12` | 驗證非對單一榜單過擬合 |
 | **`Real-Past-50` 真實硬核任務** | `84.0%` (`42/50`) | **`96.0%`** (`48/50`, `M6 NoLoRA`, `0` 逾時) | **`DeepSeek-V4.1-Flash Max = 96.0%`**（1 逾時） / **`Kimi K3.1 Pro = 98.0%`** | **追平 V4.1-Flash Max**，零逾時且全駐 12 GB+ VRAM |
+| **`Real-Hard-50 v2` 防飽和極限題庫** | — | **`68.0%`** (`34/50`, `M6 NoLoRA`, `0` 逾時) | **`GLM-5.3-Flash = 68.0%`** / `MiniMax M3.1 = 84%` / `Kimi = 92%` / `DS V4.1 = 94%` | **平手雲端 GLM-5.3-Flash**，穩勝同卡 4-bit `Qwen4-35B-A3B`（`64.0%`） |
 
 ### `Real-Past-50` 跨代實測對決（Bonsai 2.5 27B vs Qwen4-35B-A3B vs DeepSeek-V4.1-Flash Max vs Kimi K3.1 Pro）
 
@@ -45,6 +46,25 @@
 | 🥈 **2** | **DeepSeek-V4.1-Flash Max** *(官方雲端)* | **`48/50` (`96.0%`)** | `1` | **`15/15`** | **`10/10`** | `3/5` | `10/10` | `10/10` | **`54.7s`**｜雲端計費 |
 | 🥉 **3** | **Qwen4-35B-A3B (`UD-IQ4_XS`) Direct 32K** *(無 M6)* | **`47/50` (`94.0%`)** | `1` | **`15/15`** | `8/10` | `4/5` | `10/10` | `10/10` | 4K `75s` / 32K 難題 `140–600s`｜吃緊 32G RAM |
 | **4** | **Qwen4-35B-A3B (`UD-IQ4_XS`) M6 32K** *(有 M6)* | `45/50` (`90.0%`) | `2` | `13/15` | `9/10` | `3/5` | `10/10` | `10/10` | 4K `204s` / 32K 難題 `221–600s`（**不適合配 M6**） |
+
+### `Real-Hard-50 v2` 防飽和 6 模型終極實測（統一 `32,768 max_tokens`、零 API 偏差）
+
+由於 `Real-Past-50` 頂尖模型已接近 `96–98%` 飽和，我們進一步建置 **5 大領域 × 10 題 = 50 題**、經 `50/50` 黃金正解＋`50/50` 負樣本雙向自測驗證的進階題庫 **`Real-Hard-50 v2`**（含 3 檔耦合修補、對抗式演算法、實機 Windows PowerShell 5.1 `Set-StrictMode`、實機 `sh --posix`＋協定狀態機、6.7K–17.6K 雜訊長文鑑識與 3 題衝突拒答陷阱），全程以 **Token 預算（`32,768`）** 而非牆鐘逾時做公平評測（詳見 `benchmarks_scripts/real_hard_50_v2/` 與 `results_summaries/real_hard_50_v2/REAL_HARD_50_V2_SUMMARY.json`）：
+
+| 排名 | 模型與部署 | 總分 | 準確率 | 三檔修補 | 困難 Python | 實機 PS 5.1 | 實機 sh＋協定 | 長文鑑識 | 逾時 | 均時/題 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **1** | **DeepSeek-V4.1-Flash Max** *(雲端)* | **47/50** | **94.0%** | 8/10 | **10/10** | **9/10** | **10/10** | **10/10** | `0` | `116.2s` |
+| **2** | **Kimi K3.1 Pro (A104B)** *(雲端)* | **46/50** | **92.0%** | 8/10 | **10/10** | 8/10 | **10/10** | **10/10** | `0` | `181.5s` |
+| **3** | **MiniMax M3.1 Flash** *(雲端串流)* | **42/50** | **84.0%** | 7/10 | 8/10 | 8/10 | **10/10** | 9/10 | `1` | `283.4s` |
+| **4** | **Bonsai 2.5 27B + `M6 NoLoRA`** *(本地 16G)* | **34/50** | **68.0%** | 4/10 | **9/10** | 4/10 | 7/10 | **10/10** | **`0`** | `183.1s` |
+| **4** | **GLM-5.3-Flash** *(雲端串流)* | **34/50** | **68.0%** | 5/10 | 7/10 | 5/10 | 9/10 | 8/10 | `0` | `81.3s` |
+| **6** | **Strata `Qwen4-35B-A3B UD-IQ4_XS`** *(本地 16G・4 路併發)* | **32/50** | **64.0%** | **5/10** | 6/10 | 4/10 | 7/10 | **10/10** | **`0`** | `170.3s`（4 路折合 `43.8s`/題） |
+
+#### 16 GB 單卡跑 `Qwen4-35B-A3B` 的 Strata `v0.2.28` 深度實測與避坑指南
+同張 **RTX 5070 Ti 16 GB ＋ 32 GB RAM** 實測 Strata `v0.2.28`（`CUDA 13`）與 `llama.cpp` 對照結論：
+- **Strata `UD-IQ4_XS`（4-bit）比 `llama.cpp` 快整整 3 倍且零精度折損**：單路長思考靠 `96.1%–96.7%` 動態專家快取命中＋MTP 飆到 **`209–212 tok/s`**（對比 `llama.cpp` 同模型 **`68–70 tok/s`**）；開 `--batch 4 --batch-mtp --kv int8`（每路 `64K`、總上下文池 `256K`）實測總吞吐 **`238–255 tok/s`**、顯卡僅吃 **`149–160 W`**，全套 50 題僅 **`36.5` 分鐘**跑完且 **0 崩潰**。
+- **避開 `Compact (2.13 bpw)` 與 `--kv k8v4`**：`Compact (2.13 bpw)` 在硬核寫碼出現嚴重思考迴圈崩壞（前 21 題僅 **`2/21 = 9.5%`**，`17/21` 撞滿 `24,576` 思考上限，換 `--kv fp16` 亦然），且 `strata-q4-lite 0.1.74` 搭 `--kv k8v4` 在 KV 擴張至 `20,481 cells` 時會觸發 CUDA `illegal memory access`。改用 **4-bit `UD-IQ4_XS` + `--kv int8 --batch 4 --batch-mtp`**（同時自動關閉 16G 卡的非精確加速 `ADAPT_FETCH=2`）在速度、穩定度與準確率三項全面碾壓 `Compact`。
+- **16 GB 本地雙機分工最佳解**：硬核單題演算法與最高綜合準確率首選 **`Bonsai 2.5 27B + M6 NoLoRA`（`68.0%`，平手雲端 GLM-5.3-Flash、演算法 `9/10`）**；高吞吐 4 路併發跨檔修補／長文鑑識則可搭配 **Strata `UD-IQ4_XS`（`64.0%`，長文鑑識 `10/10`、三檔修補 `5/10`）**。
 
 ### 關鍵工程發現
 1. **LoRA 精度稅（Precision Tax）**：在硬核程式／PowerShell 5.1／細微 API 陷阱題（`Real-Past-50`）上，開無審查 LoRA（`scale=1.0`）會造成約 **`-8%`** 精度損耗（`80%` vs `88%`）。因此本閘道器提供獨立 model ID `bonsai2.5-27b-nolora`，並強制 **Step 2 盲核永遠鎖定 `scale=0` 原版腦**。
@@ -132,9 +152,9 @@ python gateway/test_m6_gateway_e2e.py
 - `gateway/` — `m6_fusion_gateway.py`（核心閘道器）與 `test_m6_gateway_e2e.py`（7 項 E2E 測試）
 - `docs/` — `PS51_PLAYBOOK.md`、`PS51_AGENTS_SNIPPET.md`、完整多階段實測報告
 - `configs_sanitized/` — 去敏版 `start-bonsai.ps1`、`codex-model-catalog.json`、客戶端喚醒外掛與設定範本
-- `benchmarks_scripts/` — 全套評測與消融對照腳本（`M5.2`、`M6`、`OOD-100`、`Single-Max`、`Personal-100`、`Real-Past-50`、`PS5.1`）
-- `datasets_sanitized/` — 去敏版 `personal_100.jsonl` 與 `real_past_50.jsonl`
-- `results_summaries/` — 各基準完整進度與統計摘要 JSON
+- `benchmarks_scripts/` — 全套評測與消融對照腳本（含 `M5.2`、`M6`、`OOD-100`、`Single-Max`、`Personal-100`、`Real-Past-50`、`PS5.1` 及 `real_hard_50_v2/` 完整建題、評分與多後端執行腳本）
+- `datasets_sanitized/` — 去敏版 `personal_100.jsonl`、`real_past_50.jsonl` 與 `real_hard_50_v2.jsonl`
+- `results_summaries/` — 各基準完整進度與統計摘要 JSON（含 `real_hard_50_v2/REAL_HARD_50_V2_SUMMARY.json`）
 
 ---
 
@@ -165,7 +185,7 @@ python gateway/test_m6_gateway_e2e.py
 
 ### 2. 底座模型、推理生態與相依套件
 - **Ternary Bonsai 2.5 27B**（PrismML）：[prism-ml/Ternary-Bonsai-2.5-27B-GGUF](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) · [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) · [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp)
-- **Qwen4-35B-A3B 對照模型與 NInfer / GGUF 生態**：[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) · [iamwavecut/ninfer-all](https://github.com/iamwavecut/ninfer-all) · [WaveCut/Qwen4-35B-A3B-UD-Q4_K_M-NInfer-v3](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-Q4_K_M-NInfer-v3)
+- **Qwen4-35B-A3B 對照模型與 NInfer / Strata / GGUF 生態**：[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) · [iamwavecut/ninfer-all](https://github.com/iamwavecut/ninfer-all) · [WaveCut/Qwen4-35B-A3B-UD-Q4_K_M-NInfer-v3](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-Q4_K_M-NInfer-v3) · Strata Inference Engine (`v0.2.28`)
 - **Python 閘道器與非同步 I/O**：[FastAPI](https://github.com/fastapi/fastapi)、[Uvicorn](https://github.com/encode/uvicorn)、[aiohttp](https://github.com/aio-libs/aiohttp)
 - **PowerShell 5.1 AST 語法樹解析**：Windows 內建 `.NET` `System.Management.Automation.Language.Parser::ParseInput`（[Microsoft Learn PowerShell 文件](https://learn.microsoft.com/powershell/scripting/overview)）
 
@@ -181,7 +201,7 @@ python gateway/test_m6_gateway_e2e.py
 - **SimpleQA**：OpenAI — [arXiv:2411.04368](https://arxiv.org/abs/2411.04368) · [openai/simple-evals](https://github.com/openai/simple-evals)
 
 ### 4. 雲端對照模型
-- **DeepSeek-V4.1-Flash Max**（DeepSeek）、**GLM-5.3-Flash Max**（Zhipu AI / Z.ai）與 **Kimi K3.1 Pro (A104B)**（Moonshot AI）僅作為公開數據與同題對照基準引用；本專案不包含任何第三方模型權重或 API 金鑰。
+- **DeepSeek-V4.1-Flash Max**（DeepSeek）、**Kimi K3.1 Pro (A104B)**（Moonshot AI）、**MiniMax M3.1 Flash**（MiniMax）與 **GLM-5.3-Flash**（Zhipu AI / Z.ai）僅作為公開數據與同題對照基準引用；本專案不包含任何第三方模型權重或 API 金鑰。
 
 ---
 
