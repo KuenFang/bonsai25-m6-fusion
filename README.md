@@ -1,8 +1,8 @@
 # Bonsai 2.5 M6 Fusion
 
-> **在特定場景下，將本地 2-bit 27B（7.36 GB）拉升至 DeepSeek-V4.1-Flash Max / GLM-5.3-Flash 水準的測試時擴展（Test-Time Scaling）架構與統一閘道器**
+> **誠實實測結果：挑戰 DeepSeek-V4.1-Flash Max 同級宣告失敗，但成功將本地 2-bit 27B（7.36 GB）拉升至與雲端 GLM-5.3-Flash 完全同級（約略對標 Qwen3.8-Flash 檔位）的測試時擴展架構與統一閘道器**
 >
-> *Pushing a local 7.36 GB 2-bit 27B model (`Ternary Bonsai 2.5 27B PQ2_0`) on a single RTX 5070 Ti 16 GB to DeepSeek-V4.1-Flash Max / GLM-5.3-Flash performance in targeted reasoning, coding, and PowerShell 5.1 engineering scenarios.*
+> *Honest benchmark verdict: our attempt to match DeepSeek-V4.1-Flash Max failed on our anti-saturation `Real-Hard-50 v2` suite (`68%` vs `94%`), **but** M6 Fusion reliably lifts a local 7.36 GB 2-bit 27B model (`Ternary Bonsai 2.5 27B PQ2_0`) on a single RTX 5070 Ti 16 GB to full parity with cloud `GLM-5.3-Flash` (`34/50 = 68.0%`, roughly `Qwen3.8-Flash` tier).*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](#quick-start)
@@ -12,12 +12,15 @@
 
 ## 核心定位（先說實話，不吹水）
 
-這不是一個「吹噓 27B 2-bit 全方位秒殺 552B 雲端旗艦」的專案，而是一套**可公開拉取、可重現、經防過擬合盲測驗證**的測試時推論工程框架：
+這不是一個「吹噓 27B 2-bit 秒殺雲端旗艦」的專案，而是一套**可公開拉取、可重現、經防過擬合與防飽和極限盲測驗證**的測試時推論工程框架。經最新 **`Real-Hard-50 v2`** 6 模型盲測檢驗後，我們在此給出最誠實的階段性結論：
 
-- **在特定場景下追平甚至反超雲端 Flash Max**：在單題競賽數學（`AIME 2026`）、單檔演算法編程（`LiveCodeBench v6`）、與經領域規範＋語法樹接地強化後的真實單模組工程任務（`Real-Past-50`，含 Windows PowerShell 5.1 實機執行驗證）中，本專案的 **M6 Fusion** 架構能將本地 7.36 GB 的 **Bonsai 2.5 27B** 拉升至 **`DeepSeek-V4.1-Flash Max`（AA `v5.0.2 = 32`）** 與 **`GLM-5.3-Flash Max`（AA `v5.0.2 = 28`）** 同級水準，且平均耗時僅 **`1.17x – 1.35x`**。
+- **對標 `DeepSeek-V4.1-Flash Max` 同級：正式宣告失敗**：雖然在飽和度較高的單檔題庫（`LiveCodeBench v6`、`Real-Past-50`）中 M6 曾逼近甚至追平 `DeepSeek-V4.1-Flash Max`，但拉高難度到防飽和的 **`Real-Hard-50 v2`**（含 3 檔耦合修補、對抗式演算法、實機 PS 5.1 / POSIX `sh` 與長文鑑識）後，參數與架構鴻溝立刻現形——`DeepSeek-V4.1-Flash Max` 拿下 **`47/50 (94.0%)`**、`Kimi K3.1 Pro` **`46/50 (92.0%)`**、`MiniMax M3.1 Flash` **`42/50 (84.0%)`**，而本地 `Bonsai 2.5 27B + M6` 為 **`34/50 (68.0%)`**。實測證明：**單靠測試時擴展無法把 7.36 GB 2-bit 27B 拉到 V4.1-Flash Max 檔位**。
+- **真正做到的成績：紮實達成與雲端 `GLM-5.3-Flash` 完全同級（約略對標 `Qwen3.8-Flash` 檔位）**：
+  - 在防飽和極限題庫 `Real-Hard-50 v2` 中，本地 **Bonsai 2.5 27B + M6 NoLoRA** 與雲端 **`GLM-5.3-Flash`** 以 **`34/50 (68.0%, 0 逾時)`** 完全平手（演算法 `9/10` 與長文鑑識 `10/10` 甚至反超 `GLM-5.3-Flash` 的 `7/10` 與 `8/10`），並小勝同張 16 GB 卡上的 4-bit `Qwen4-35B-A3B`（`32/50 = 64.0%`）；
+  - 搭配單題競賽數學（`AIME 2026 = 93.3%` 勝 `GLM-5.3-Flash` 官方 `85.0%`）、`AIME 24+25` 同題打平與 `AA-Omniscience` 抗幻覺反超，整體實戰戰力穩穩站上 **雲端 `GLM-5.3-Flash`／約略 `Qwen3.8-Flash` 同級**（對應 AA `v5.0.2` 約 `24–28` 分區間，大幅領先同體量原生 `Qwen3.8-27B xhigh = 20`）。
 - **誠實物理邊界**：
-  - 全方位綜合實力（對應 AA `v5.0.2`）約落在 **`23 – 25` 分檔**（大幅領先同體量原生 `Qwen3.8-27B xhigh = 20`，實質媲美 70B–120B 中型模型）。
-  - 2-bit 27B 權重無法憑空變出未記憶的冷門長尾百科事實（`SimpleQA` 靠拒答止血而非高答對率），跨 10+ 檔案長程多輪 Agent 重構仍遜於雲端超大參數模型。
+  - 2-bit 27B 權重無法憑空變出未記憶的冷門長尾百科事實（`SimpleQA` 靠拒答止血而非高答對率）；
+  - 在多檔耦合系統修補與 Windows PS 5.1 極端嚴格模式上（`4/10`），仍明顯落後 `DeepSeek-V4.1-Flash Max` / `Kimi K3.1 Pro` / `MiniMax M3.1 Flash`（`7/10 – 9/10`）。
 
 ---
 
